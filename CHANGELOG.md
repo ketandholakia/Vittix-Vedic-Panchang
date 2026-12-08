@@ -5,6 +5,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed — output-changing accuracy corrections
+
+Measured against Swiss Ephemeris 2.10.03 on 2000 instants (1950–2100); see
+`docs/accuracy-report.md`. Tithi, nakshatra, yoga and karana end times now agree to
+≈4 s on average (worst 22 s), down from 29–83 s average (worst 206 s).
+
+- **Sun longitude** now comes from the VSOP87 Earth series (+180°, FK5 correction,
+  nutation, aberration) instead of the Meeus ch. 25 low-accuracy method: mean error
+  11.4″ → 0.1″, max 34″ → 0.4″. `SolarPositionCalculator` takes an optional
+  `EarthPositionCalculator` as a third constructor argument.
+- **Lahiri ayanamsha** J2000 anchor corrected to `23.8570711` (was `23.8537491`), removing
+  a constant 12″ offset against Swiss `SIDM_LAHIRI`.
+- **`AstronomyEngineInterface::ayanamsa()` now returns the *true* ayanamsha (mean + Δψ)**
+  in `PurePhpAstronomyEngine`. The engine's tropical longitudes are apparent (they include
+  nutation), so the sidereal zodiac needs the same term subtracted; before, every sidereal
+  longitude carried a spurious ±17″ wobble (up to ≈7 min on Sankranti times). The value
+  reported as `ayanamsha` in results therefore differs from earlier versions by up to
+  ≈17″. `PurePhpAstronomyEngine::meanAyanamsa()` returns the nutation-free value.
+  Custom `AstronomyEngineInterface` implementations with apparent tropical longitudes
+  should include nutation in `ayanamsa()` as well.
+- **Rahu/Ketu (mean node)** now include nutation in longitude, as Swiss Ephemeris reports
+  them (error 11″ → 0.1″).
+- **ΔT** for 2026 onward uses a forecast anchored on the observed 2026 value
+  (`DeltaT::forecast()`), replacing polynomials that over-predicted (a 4.7 s step at 2026,
+  ≈203 s in 2100). Moon error late in the century drops from up to 74″ to ≈11″. This is a
+  prediction: expect it to drift from the true ΔT by seconds per decade beyond ~2040.
+- Sankranti moments and regression snapshots shift by seconds to ≈5 minutes (Mesha 2024:
+  21:04:23 IST); re-baseline any stored expectations.
+
 ## [3.0.0] - 2026-11-15
 
 > ⚠️ **BREAKING RELEASE.** In addition to the corrected outputs below (Ascendant/Kundali,
