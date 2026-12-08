@@ -26,7 +26,7 @@ final class MultiLocationOracleTest extends TestCase
             'London' => ['Europe/London', new GeoLocation(51.5074, -0.1278, 35), '2024-03-01'],
             'Reykjavik (High Lat)' => ['Atlantic/Reykjavik', new GeoLocation(64.1466, -21.9426, 8), '2024-03-01'],
             'Nairobi (Equator)' => ['Africa/Nairobi', new GeoLocation(-1.2921, 36.8219, 1795), '2024-03-01'],
-            'Mount Everest (High Elev)' => ['Asia/Katmandu', new GeoLocation(27.9881, 86.9250, 8848), '2024-03-01'],
+            'Mount Everest (High Elev)' => ['Asia/Kathmandu', new GeoLocation(27.9881, 86.9250, 8848), '2024-03-01'],
             'Punta Arenas (Deep South)' => ['America/Punta_Arenas', new GeoLocation(-53.1500, -70.9167, 4), '2024-03-01'],
             'Mumbai' => ['Asia/Kolkata', new GeoLocation(19.0760, 72.8777, 14), '2024-03-01'],
             'Los Angeles' => ['America/Los_Angeles', new GeoLocation(34.0522, -118.2437, 71), '2024-03-01'],
