@@ -78,6 +78,8 @@ final class Panchang
     private readonly HinduCalendarCalculator $calendar;
     private readonly AscendantCalculator $ascendant;
     private readonly KundaliCalculator $kundali;
+    private ?string $lastKundaliKey = null;
+    private ?Kundali $lastKundali = null;
     private readonly VimshottariDashaCalculator $dasha;
     private readonly VargaCalculator $varga;
     private readonly ShadbalaCalculator $shadbala;
@@ -305,9 +307,28 @@ final class Panchang
      */
     public function kundali(DateTimeImmutable $moment, GeoLocation $location): Kundali
     {
-        $instant = (new AstroTimeFactory())->fromDateTime($moment);
+        // Single-entry memo: varga(), shadbala() and yogas() for the same
+        // chart then share one calculation. Kundali is an immutable value.
+        $key = sprintf(
+            '%d.%06d|%.6F|%.6F|%.1F',
+            $moment->getTimestamp(),
+            (int) $moment->format('u'),
+            $location->latitude,
+            $location->longitude,
+            $location->elevationMeters,
+        );
 
-        return $this->kundali->calculate($instant, $location);
+        if ($this->lastKundaliKey === $key && $this->lastKundali !== null) {
+            return $this->lastKundali;
+        }
+
+        $instant = (new AstroTimeFactory())->fromDateTime($moment);
+        $kundali = $this->kundali->calculate($instant, $location);
+
+        $this->lastKundaliKey = $key;
+        $this->lastKundali = $kundali;
+
+        return $kundali;
     }
 
     /**
