@@ -7,6 +7,7 @@ namespace Vittix\Panchang\Astronomy\Engine;
 use DateTimeImmutable;
 use DateTimeZone;
 use Vittix\Panchang\Astronomy\Contracts\AstronomyEngineInterface;
+use Vittix\Panchang\Astronomy\Contracts\AppliedAsIsAyanamshaInterface;
 use Vittix\Panchang\Astronomy\Contracts\AyanamshaCalculatorInterface;
 use Psr\SimpleCache\CacheInterface;
 use Vittix\Panchang\Astronomy\Coordinates\NutationCalculator;
@@ -189,7 +190,15 @@ final class PurePhpAstronomyEngine implements AstronomyEngineInterface
      */
     public function ayanamsa(AstroInstant $instant): float
     {
-        return $this->meanAyanamsa($instant) + $this->nutation->longitude($instant);
+        $value = $this->meanAyanamsa($instant);
+
+        // Almanac-compatibility variants (e.g. Lahiri as Drik applies it) are
+        // subtracted as-is, without the nutation term.
+        if ($this->ayanamsha instanceof AppliedAsIsAyanamshaInterface) {
+            return $value;
+        }
+
+        return $value + $this->nutation->longitude($instant);
     }
 
     /**

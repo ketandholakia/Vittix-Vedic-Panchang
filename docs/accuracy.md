@@ -244,15 +244,14 @@ Two differences between the engine and the reference are *policy/convention*
 choices, not ephemeris errors, and they explain the largest late-century or
 high-latitude residuals:
 
-1. **ΔT model for future dates.** The engine uses Espenak–Meeus polynomials;
-   Swiss Ephemeris uses a flatter prediction. They agree within a second near
-   1950–2020 but diverge afterwards: engine ΔT is ≈ +18 s higher by 2050 and
-   ≈ +110 s higher by 2100. Fast bodies inherit this as a position offset
-   (Moon ≈ 60″, Mercury/Venus ≈ 20–30″ at 2100 — e.g. the Moon's 74″ maximum
-   is dominated by it). With ΔT matched (Swiss fed the engine's TT), the
-   series and the pipeline agree within ≈1″. Compare with ΔT matched when the
-   question is “is the ephemeris right”, and as-shipped when the question is
-   “do the two implementations agree”.
+1. **ΔT model for future dates.** From 2026 the engine uses a forecast
+   anchored on the observed 2026 value and fitted to Swiss Ephemeris's
+   prediction (`DeltaT::forecast()`); before the fit the Espenak–Meeus
+   polynomials ran ≈ +18 s above Swiss by 2050 and ≈ +110 s by 2100. ΔT beyond
+   ~2040 is a forecast and genuinely uncertain: each second moves the Moon
+   ≈ 0.55″, so the late-century Moon residual (≈ 11″ max) is dominated by it.
+   Compare with ΔT matched when the question is “is the ephemeris right”, and
+   as-shipped when the question is “do the two implementations agree”.
 2. **Horizon conventions at extreme grazing latitudes.** Near the polar edge
    (e.g. Svalbard) moonrise/moonset can be a graze of minutes; the engine's
    geocentric h₀ = 0.7275·π − 34′ and Swiss `rise_trans` (topocentric) can
@@ -260,3 +259,24 @@ high-latitude residuals:
    can differ by minutes (rate → 0 amplifies any model difference). This only
    affects razor-edge cases; for all test cities the conventions agree to
    ≤ 48 s (see §3.5 of the report).
+### Drik Panchang compatibility (`AyanamshaSystem::LahiriDrik`)
+
+The default `AyanamshaSystem::Lahiri` matches Swiss Ephemeris (`SIDM_LAHIRI`)
+to ≈0.1″. Drik Panchang (drikpanchang.com) does not: its 2024 Sankranti
+moments for New Delhi are ≈10 minutes later than Swiss-matching Lahiri (e.g.
+Mesha Sankranti 21:15 vs 21:04 IST). Fitting the 11 published 2024 moments
+shows Drik subtracts a nutation-free ayanamsha ≈20.7″ larger than the
+Swiss-anchored mean Lahiri (residual sd 0.95″, i.e. within Drik's one-minute
+rounding).
+
+`AyanamshaSystem::LahiriDrik` reproduces that: all 11 2024 Sankranti moments
+agree with Drik to ≤ 40 s (`DrikSankrantiTest`). Notes:
+
+- It affects only quantities that depend on sidereal longitudes — Sankranti,
+  solar months, nakshatra and yoga end times (≈ 45 s). Tithi and karana
+  (Moon − Sun elongation) are identical.
+- The offset is calibrated on 2024 only. Drik's precession rate is
+  undocumented, so expect extra error away from ≈ 2020–2030.
+- Use plain `Lahiri` when the goal is astronomical correctness against Swiss
+  Ephemeris, `LahiriDrik` when the goal is agreement with Drik's published
+  tables.

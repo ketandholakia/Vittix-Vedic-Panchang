@@ -229,7 +229,8 @@ $yoga->description;            // string
 ## Enums
 
 ### `AyanamshaSystem`
-- `Lahiri` (default, Chitrapaksha)
+- `Lahiri` (default, Chitrapaksha; matches Swiss Ephemeris)
+- `LahiriDrik` (Lahiri as applied by Drik Panchang; ≈10 min later Sankranti, see docs/accuracy.md)
 - `Raman`
 - `Krishnamurti` (KP)
 

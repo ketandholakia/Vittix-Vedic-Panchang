@@ -33,6 +33,7 @@ Measured against Swiss Ephemeris 2.10.03 on 2000 instants (1950–2100); see
   (`DeltaT::forecast()`), replacing polynomials that over-predicted (a 4.7 s step at 2026,
   ≈203 s in 2100). Moon error late in the century drops from up to 74″ to ≈11″. This is a
   prediction: expect it to drift from the true ΔT by seconds per decade beyond ~2040.
+- **Added `AyanamshaSystem::LahiriDrik`**: Lahiri as Drik Panchang applies it (nutation-free, ≈20.7″ above the Swiss-anchored value), reproducing Drik's 2024 Sankranti moments to ≤ 40 s. New `AppliedAsIsAyanamshaInterface` marks ayanamsha calculators whose value the engine must not add nutation to. Calibrated on 2024 data; see docs/accuracy.md.
 - Sankranti moments and regression snapshots shift by seconds to ≈5 minutes (Mesha 2024:
   21:04:23 IST); re-baseline any stored expectations.
 
