@@ -107,11 +107,11 @@ final class Tolerances
     public const SUN_EVENT_CONVENTION = 'upper_limb_refraction';
     public const MOON_EVENT_CONVENTION = 'upper_limb_refraction';
 
-    /** Asserted: max |error| of sunrise/sunset vs upper-limb refraction. Measured 48.8 s. Target 30 s. */
-    public const SUN_EVENT_MAX_SECONDS = 75.0;
+    /** Asserted: max |error| of sunrise/sunset vs upper-limb refraction. Measured 24.5 s (London; Delhi 15.7 s): a constant ≈ 12.8 s bias, see docs/accuracy.md. */
+    public const SUN_EVENT_MAX_SECONDS = 35.0;
 
-    /** Asserted: max |error| of same-day-matched moonrise/moonset. Measured 48.2 s. Target 60 s. */
-    public const MOON_EVENT_MAX_SECONDS = 75.0;
+    /** Asserted: max |error| of same-day-matched moonrise/moonset. Measured 29.3 s. */
+    public const MOON_EVENT_MAX_SECONDS = 40.0;
 
     /** Asserted: max count of sun events where the engine returned null. Measured 0. */
     public const SUN_EVENT_MAX_MISSED = 0;

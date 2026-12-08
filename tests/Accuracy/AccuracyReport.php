@@ -655,6 +655,11 @@ final class AccuracyReport
         }
 
         $lines[] = '- Sunrise/sunset matches the upper-limb + standard-refraction convention (§3.5).';
+        $lines[] = '  The ≈ 12–13 s mean error is a constant, opposite-signed offset (sunrise later, sunset earlier):';
+        $lines[] = '  Swiss Ephemeris places the event at a geocentric altitude of −0.8764° (refraction ≈ 36.7′ at';
+        $lines[] = '  1013.25 mbar / 15 °C) while the engine uses the standard h₀ = −0.8333° (34′ + 16′), the convention';
+        $lines[] = '  of USNO/NOAA and Drik Panchang. It is a convention difference, not an ephemeris error; see';
+        $lines[] = '  “Known comparator differences” in docs/accuracy.md.';
         $lines[] = '';
 
         return implode("\n", $lines);

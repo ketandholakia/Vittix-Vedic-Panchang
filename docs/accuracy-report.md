@@ -1,7 +1,7 @@
 # Panchang accuracy report
 
-- **Generated:** 2026-12-08 02:58:54 UTC
-- **Git commit:** `77b8969`
+- **Generated:** 2026-12-08 04:14:51 UTC
+- **Git commit:** `b55d06b`
 - **Reference:** Swiss Ephemeris 2.10.03 (moshier ephemeris), Lahiri ayanamsha (SIDM_LAHIRI)
 - **Fixtures:** seed 20260929, generated 2026-09-29T15:44:32Z
 - **Engine under test:** Vittix Panchang, pure-PHP Lahiri engine (EngineFactory::createPurePhpEngine)
@@ -199,3 +199,8 @@ Matched = within ±120 min of a reference event; off-window = engine time furthe
 - TransitionFinder refinement converges for all 1200 comparisons; worst residual below 1 s (§2.2).
 - Moonrise/moonset match the reference’s local-date convention (§3.1).
 - Sunrise/sunset matches the upper-limb + standard-refraction convention (§3.5).
+  The ≈ 12–13 s mean error is a constant, opposite-signed offset (sunrise later, sunset earlier):
+  Swiss Ephemeris places the event at a geocentric altitude of −0.8764° (refraction ≈ 36.7′ at
+  1013.25 mbar / 15 °C) while the engine uses the standard h₀ = −0.8333° (34′ + 16′), the convention
+  of USNO/NOAA and Drik Panchang. It is a convention difference, not an ephemeris error; see
+  “Known comparator differences” in docs/accuracy.md.

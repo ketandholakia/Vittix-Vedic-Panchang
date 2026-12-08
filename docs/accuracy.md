@@ -252,7 +252,19 @@ high-latitude residuals:
    ≈ 0.55″, so the late-century Moon residual (≈ 11″ max) is dominated by it.
    Compare with ΔT matched when the question is “is the ephemeris right”, and
    as-shipped when the question is “do the two implementations agree”.
-2. **Horizon conventions at extreme grazing latitudes.** Near the polar edge
+2. **Sunrise/sunset horizon altitude.** Swiss Ephemeris `rise_trans` (default
+   pressure 1013.25 mbar, 15 °C) places the upper-limb event at a geocentric
+   Sun-centre altitude of −0.8764° on average (refraction ≈ 36.7′ + semi-diameter
+   ≈ 16.0′ − parallax 0.15′); the engine uses the standard h₀ = −0.8333°
+   (34′ + 16′) used by USNO/NOAA and by Drik Panchang (on 2026-12-08 for New
+   Delhi, sea level, Drik shows 07:01/17:24 and the engine 07:01:23/17:24:17;
+   with the observer's 212 m elevation applied it would be 06:59). The 2.6′
+   difference moves sunrise later and sunset earlier by a near-constant
+   12.8 s (≈ 19 s at London, where the Sun crosses the horizon more
+   obliquely). It is a convention, not an ephemeris error: the same Swiss
+   comparison with disc-centre/no-refraction shows the engine's geometry
+   agrees to the 0.15′ solar parallax.
+3. **Horizon conventions at extreme grazing latitudes.** Near the polar edge
    (e.g. Svalbard) moonrise/moonset can be a graze of minutes; the engine's
    geocentric h₀ = 0.7275·π − 34′ and Swiss `rise_trans` (topocentric) can
    then disagree on whether a brief event exists at all, and matching events
