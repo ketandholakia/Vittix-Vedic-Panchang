@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-08
+
 ### Fixed — output-changing accuracy corrections
 
 Measured against Swiss Ephemeris 2.10.03 on 2000 instants (1950–2100); see
