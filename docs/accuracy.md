@@ -276,19 +276,21 @@ high-latitude residuals:
 The default `AyanamshaSystem::Lahiri` matches Swiss Ephemeris (`SIDM_LAHIRI`)
 to ≈0.1″. Drik Panchang (drikpanchang.com) does not: its 2024 Sankranti
 moments for New Delhi are ≈10 minutes later than Swiss-matching Lahiri (e.g.
-Mesha Sankranti 21:15 vs 21:04 IST). Fitting the 11 published 2024 moments
+Mesha Sankranti 21:15 vs 21:04 IST). Fitting the published 2024 moments (11) and 2000 moments (12)
 shows Drik subtracts a nutation-free ayanamsha ≈20.7″ larger than the
 Swiss-anchored mean Lahiri (residual sd 0.95″, i.e. within Drik's one-minute
 rounding).
 
 `AyanamshaSystem::LahiriDrik` reproduces that: all 11 2024 Sankranti moments
-agree with Drik to ≤ 40 s (`DrikSankrantiTest`). Notes:
+agree with Drik to ≤ 40 s, and the 12 moments each of 2000, 2012 and 2030 to ≤ 46 s (`DrikSankrantiTest`). Notes:
 
 - It affects only quantities that depend on sidereal longitudes — Sankranti,
   solar months, nakshatra and yoga end times (≈ 45 s). Tithi and karana
   (Moon − Sun elongation) are identical.
-- The offset is calibrated on 2024 only. Drik's precession rate is
-  undocumented, so expect extra error away from ≈ 2020–2030.
+- The offset is 20.66″ in 2024 and ≈23.6″ in 2000, so it is modelled as
+  20.66″ − 12.05″ per century × (t − 2024). Drik's precession rate is
+  undocumented and two epochs are fitted; 2012 and 2030 (not used in the fit) are predicted to within 1.8″, so expect extra error outside
+  ≈ 2000–2030.
 - Use plain `Lahiri` when the goal is astronomical correctness against Swiss
   Ephemeris, `LahiriDrik` when the goal is agreement with Drik's published
   tables.
