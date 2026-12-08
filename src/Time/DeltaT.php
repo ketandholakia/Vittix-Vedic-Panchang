@@ -16,8 +16,10 @@ namespace Vittix\Panchang\Time;
  *   supplemented by the updated polynomial from Espenak (2014).
  *
  * Supported range: approximately 500 BC – 2200 AD.
- * For years 2005–2050 the uncertainty is a few seconds.
- * For years outside 1900–2100 the uncertainty increases substantially.
+ * 2005–2026 uses the observed annual values; 2026–2150 uses a forecast
+ * anchored on the last observation (see {@see forecast()}).
+ * Beyond ~2040 the forecast uncertainty is tens of seconds; outside
+ * 1900–2100 it increases substantially.
  */
 final class DeltaT
 {
@@ -72,13 +74,10 @@ final class DeltaT
             // 2005 to recent observed (using interpolation)
             $y < 2026.0 => self::observedRecent($y),
 
-            // Recent to 2050 — Espenak 2014 prediction
-            $y < 2050.0 => self::polynomial2005To2050($y),
+            // 2026 to 2150 — forecast anchored on the observed 2026 value
+            $y < 2150.0 => self::forecast($y),
 
-            // 2050 to 2150
-            $y < 2150.0 => self::polynomial2050To2150($y),
-
-            // Beyond 2150
+            // Beyond 2150 — long-term parabola, shifted to join the forecast
             default     => self::polynomialBeyond2150($y),
         };
     }
@@ -218,14 +217,32 @@ final class DeltaT
         return $observed[$yFloor] + $fraction * ($observed[$yCeil] - $observed[$yFloor]);
     }
 
-    private static function polynomial2050To2150(float $y): float
+    /**
+     * ΔT forecast for 2026–2150, anchored on the last observed value
+     * (69.0 s at 2026.0, continuous with {@see observedRecent()}).
+     *
+     * The Espenak–Meeus 2005–2050 polynomial predicted 73.7 s for 2026 while
+     * the observed value is ≈69 s: Earth's rotation has stopped slowing
+     * since ~2015, so that polynomial (and the 2050–2150 parabola, ≈203 s in
+     * 2100) over-predicts ΔT, which shifts the Moon by ≈0.55″ per second of
+     * ΔT error. This quadratic follows the observed flattening and the
+     * Swiss Ephemeris 2.10 forecast (least-squares fit of the Moon's
+     * longitude residuals on 1,000 instants in 2026–2100; residual spread
+     * ≈ 7 s). It is a prediction, not a measurement: expect the true ΔT to
+     * drift from it by several seconds per decade beyond ~2040.
+     */
+    private static function forecast(float $y): float
     {
-        return -20.0 + 32.0 * (($y - 1820.0) / 100.0) ** 2 - 0.5628 * (2150.0 - $y);
+        $x = $y - 2026.0;
+
+        return 69.0 + 0.172 * $x + 0.00163 * $x ** 2;
     }
 
     private static function polynomialBeyond2150(float $y): float
     {
-        $u = ($y - 1820.0) / 100.0;
-        return -20.0 + 32.0 * $u ** 2;
+        $parabola = static fn (float $year): float => -20.0 + 32.0 * (($year - 1820.0) / 100.0) ** 2;
+
+        // Shift so the series stays continuous with forecast() at 2150.
+        return $parabola($y) + (self::forecast(2150.0) - $parabola(2150.0));
     }
 }

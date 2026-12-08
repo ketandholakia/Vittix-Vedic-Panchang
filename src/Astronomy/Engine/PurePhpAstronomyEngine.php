@@ -95,9 +95,9 @@ final class PurePhpAstronomyEngine implements AstronomyEngineInterface
         $this->ayanamshaCache = new LruCache($memoryCacheCapacity);
         $this->nutation       = new NutationCalculator();
         $this->obliquity      = new ObliquityCalculator($this->nutation);
-        $this->solarCalculator = new SolarPositionCalculator($this->nutation, $this->obliquity);
-        
         $earth = new EarthPositionCalculator();
+        $this->solarCalculator = new SolarPositionCalculator($this->nutation, $this->obliquity, $earth);
+
         $this->mercuryCalculator = new PlanetPositionCalculator(MercuryTerms::class, $earth, $this->nutation);
         $this->venusCalculator = new PlanetPositionCalculator(VenusTerms::class, $earth, $this->nutation);
         $this->marsCalculator = new PlanetPositionCalculator(MarsTerms::class, $earth, $this->nutation);
@@ -140,13 +140,16 @@ final class PurePhpAstronomyEngine implements AstronomyEngineInterface
             Body::Jupiter  => $this->jupiterCalculator->calculate($instant),
             Body::Saturn   => $this->saturnCalculator->calculate($instant),
             Body::RahuMean => new EclipticPosition(
-                longitude: $this->lunarArguments->calculate($instant)['omega'],
+                longitude: Angle::normalize(
+                    $this->lunarArguments->calculate($instant)['omega'] + $this->nutation->longitude($instant)
+                ),
                 latitude: 0.0,
                 distance: 0.0,
             ),
             Body::KetuMean => new EclipticPosition(
                 longitude: Angle::normalize(
-                    $this->lunarArguments->calculate($instant)['omega'] + 180.0
+                    $this->lunarArguments->calculate($instant)['omega']
+                    + $this->nutation->longitude($instant) + 180.0
                 ),
                 latitude: 0.0,
                 distance: 0.0,
@@ -173,7 +176,26 @@ final class PurePhpAstronomyEngine implements AstronomyEngineInterface
         );
     }
 
+    /**
+     * True ayanamsha: the mean ayanamsha plus nutation in longitude (Δψ).
+     *
+     * The tropical longitudes this engine returns are apparent (true equinox
+     * of date, so they include Δψ). The sidereal zodiac is fixed to the stars
+     * and must not wobble with nutation, so Δψ has to be subtracted along
+     * with the mean ayanamsha — exactly what Swiss Ephemeris applies for
+     * SEFLG_SIDEREAL. Using the mean value alone leaves a spurious ±17″
+     * (up to ≈7 minutes of Sun motion) in every sidereal longitude, Sankranti
+     * and nakshatra boundary.
+     */
     public function ayanamsa(AstroInstant $instant): float
+    {
+        return $this->meanAyanamsa($instant) + $this->nutation->longitude($instant);
+    }
+
+    /**
+     * Mean (nutation-free) ayanamsha for the configured system, in degrees.
+     */
+    public function meanAyanamsa(AstroInstant $instant): float
     {
         // Name the ayanamsha system in the key: two engines with different
         // systems sharing one PSR-16 cache must not return each other's values.

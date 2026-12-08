@@ -58,7 +58,10 @@ interface AstronomyEngineInterface
     ): float;
 
     /**
-     * Ayanamsha (Lahiri by default) in degrees at the given instant.
+     * True ayanamsha (Lahiri by default) in degrees at the given instant: the
+     * value subtracted from tropical longitudes to obtain sidereal ones.
+     * Implementations that return apparent tropical longitudes (including
+     * nutation) must include nutation in longitude here as well.
      */
     public function ayanamsa(AstroInstant $instant): float;
 

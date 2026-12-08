@@ -29,50 +29,49 @@ final class Tolerances
 
     /**
      * Asserted: max |error| of apparent tropical longitudes, per body.
-     * Measured: sun 34.3, moon 74.2, rahu_mean 18.8, planets ≤ 9.1 (after the
-     * VSOP87D precession fix and the light-time ΔT fix; was ~5100).
-     * Target: sun 5, moon 15, planets 5.
+     * Measured (Dec 2026): sun 0.4, moon 11.5, rahu_mean 0.2, planets ≤ 1.8.
+     * History: sun 34.3, moon 74.2, rahu_mean 18.8, planets ≤ 9.1 before the
+     * VSOP87 Sun, nutation-on-node and anchored-ΔT fixes. Ceilings sit ≈ 2× above the measured max.
      *
      * @var array<string, float>
      */
     public const LONGITUDE_TROPICAL_MAX_ARCSEC = [
-        'sun' => 50.0,          // measured 34.3
-        'moon' => 110.0,        // measured 74.2
-        'mercury' => 20.0,      // measured 9.1   (was 5113.1)
-        'venus' => 12.0,        // measured 6.4   (was 5108.2)
-        'mars' => 8.0,          // measured 3.8   (was 5103.1)
-        'jupiter' => 6.0,       // measured 2.5   (was 5095.7)
-        'saturn' => 6.0,        // measured 1.4   (was 5093.2)
-        'rahu_mean' => 28.0,    // measured 18.8
-        'default' => 110.0,
+        'sun' => 1.0,           // measured 0.39 (was 34.3)
+        'moon' => 20.0,         // measured 11.5 (was 74.2)
+        'mercury' => 2.5,       // measured 1.0
+        'venus' => 4.0,         // measured 1.75
+        'mars' => 2.5,          // measured 0.9
+        'jupiter' => 3.5,       // measured 1.6
+        'saturn' => 2.5,        // measured 1.1
+        'rahu_mean' => 0.5,     // measured 0.20 (was 18.8)
+        'default' => 20.0,
     ];
 
     /**
      * Asserted: max |error| of Lahiri sidereal longitudes, per body.
-     * Measured: sun 62.0, moon 91.8, rahu_mean 12.1, planets ≤ 36.9
-     * (planet sidereal values include the ≈12″ mean-ayanamsha offset and the
-     * Δψ term; see the Lahiri note in docs/accuracy.md).
-     * Target: sun 15, moon 25, planets 20.
+     * Measured (Dec 2026): sun 0.3, moon 11.4, rahu_mean 0.1, planets ≤ 1.7.
+     * History: sun 62.0, moon 91.8, planets ≤ 36.9 before the ayanamsha anchor
+     * and true-ayanamsha (mean + Δψ) fixes.
      *
      * @var array<string, float>
      */
     public const LONGITUDE_SIDEREAL_MAX_ARCSEC = [
-        'sun' => 95.0,          // measured 62.0
-        'moon' => 140.0,        // measured 91.8
-        'mercury' => 55.0,      // measured 36.9
-        'venus' => 55.0,        // measured 34.7
-        'mars' => 50.0,         // measured 33.4
-        'jupiter' => 50.0,      // measured 31.5
-        'saturn' => 50.0,       // measured 31.5
-        'rahu_mean' => 18.0,    // measured 12.1
-        'default' => 140.0,
+        'sun' => 1.0,           // measured 0.27 (was 62.0)
+        'moon' => 20.0,         // measured 11.4 (was 91.8)
+        'mercury' => 2.5,       // measured 0.8
+        'venus' => 4.0,         // measured 1.7
+        'mars' => 2.5,          // measured 1.05
+        'jupiter' => 3.5,       // measured 1.4
+        'saturn' => 2.5,        // measured 1.0
+        'rahu_mean' => 0.5,     // measured 0.11 (was 12.1)
+        'default' => 20.0,
     ];
 
-    /** Asserted: max |error| vs Swiss mean (geometric) Lahiri ayanamsha. Measured 12.19″. Target 2″. */
-    public const AYANAMSHA_MEAN_MAX_ARCSEC = 18.0;
+    /** Asserted: max |error| vs Swiss mean (geometric) Lahiri ayanamsha. Measured 12.19″ before the J2000 anchor fix; ≤ 0.24″ after (Node replication on the fixtures). Target 2″. */
+    public const AYANAMSHA_MEAN_MAX_ARCSEC = 0.5;
 
-    /** Asserted: max |error| vs Swiss true (nutation-included) Lahiri ayanamsha. Measured 30.66″. Target 18″. */
-    public const AYANAMSHA_TRUE_MAX_ARCSEC = 45.0;
+    /** Asserted: max |error| vs Swiss true (nutation-included) Lahiri ayanamsha. Measured 30.66″ while the engine returned the mean value; the true value (mean + Δψ) matches to ≈ 0.5″. */
+    public const AYANAMSHA_TRUE_MAX_ARCSEC = 0.5;
 
     // ---------------------------------------------------------------------
     // Transitions (seconds) — measured on 300 start instants × 4 limbs
@@ -86,8 +85,8 @@ final class Tolerances
      */
     public const TRANSITION_ANOMALY_SECONDS = 250.0;
 
-    /** Asserted: max |error| of transition times after excluding anomalies. Measured 206.0 s (yoga). Target 60 s. */
-    public const TRANSITION_MAX_SECONDS = 300.0;
+    /** Asserted: max |error| of transition times after excluding anomalies. Measured 22.2 s (was 206.0 s for yoga). */
+    public const TRANSITION_MAX_SECONDS = 60.0;
 
     /**
      * Asserted: max number of anomalous comparisons per limb.

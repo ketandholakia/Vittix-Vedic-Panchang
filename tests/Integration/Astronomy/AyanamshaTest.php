@@ -31,8 +31,8 @@ final class AyanamshaTest extends TestCase
         $calculator = new LahiriAyanamsha();
         $ayanamsha = $calculator->calculate($this->j2000);
         
-        // Lahiri Ayanamsha at J2000 is approximately 23.8537°
-        self::assertEqualsWithDelta(23.8537, $ayanamsha, 0.001);
+        // Mean Lahiri Ayanamsha at J2000 is approximately 23.8571° (Swiss SIDM_LAHIRI)
+        self::assertEqualsWithDelta(23.8571, $ayanamsha, 0.001);
     }
 
     public function testRamanAyanamshaAtJ2000(): void

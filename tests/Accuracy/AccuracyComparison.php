@@ -111,9 +111,12 @@ final class AccuracyComparison
             }
 
             $engineAyanamsha = $engine->ayanamsa($instant);
+            $engineMeanAyanamsha = $engine instanceof \Vittix\Panchang\Astronomy\Engine\PurePhpAstronomyEngine
+                ? $engine->meanAyanamsa($instant)
+                : $engineAyanamsha;
             $ayanamshaMean[] = [
                 'utc' => $utc,
-                'error' => self::arcsecDiff($engineAyanamsha, FixtureRepository::floatField($sample, 'ayanamsha_mean')),
+                'error' => self::arcsecDiff($engineMeanAyanamsha, FixtureRepository::floatField($sample, 'ayanamsha_mean')),
             ];
             $ayanamshaTrue[] = [
                 'utc' => $utc,

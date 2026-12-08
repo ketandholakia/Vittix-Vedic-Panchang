@@ -626,10 +626,10 @@ final class AccuracyReport
             $ayanamshaMean['mean'],
         );
         $lines[] = '  propagates into all sidereal longitudes.';
-        $lines[] = '- ΔT model: for dates well after ~2050 the engine (Espenak–Meeus) and the Swiss reference use';
-        $lines[] = '  different ΔT predictions (≈ +18 s higher by 2050, ≈ +110 s by 2100). This inflates late-century';
-        $lines[] = '  residuals for the fastest bodies (Moon ≈ 60″, Mercury/Venus ≈ 20–30″); with ΔT matched, the';
-        $lines[] = '  ephemeris agrees within ≈1″. See “Known comparator differences” in docs/accuracy.md.';
+        $lines[] = '- ΔT model: from 2026 the engine uses a forecast anchored on the observed 2026 value and fitted to';
+        $lines[] = '  the Swiss Ephemeris prediction (see DeltaT::forecast()). The residual Moon error is largest late in';
+        $lines[] = '  the century, where ΔT is genuinely unknown: each second of ΔT error moves the Moon ≈ 0.55″.';
+        $lines[] = '  See “Known comparator differences” in docs/accuracy.md.';
 
         if ($stalls > 0) {
             $lines[] = sprintf(

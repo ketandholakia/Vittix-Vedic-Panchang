@@ -24,16 +24,18 @@ use Vittix\Panchang\ValueObject\AstroInstant;
  *   Rate of precession ≈ 50.2910″/year (≈ 1.397°/century)
  *
  * This implementation follows the polynomial form commonly cited in
- * astronomical software, calibrated so that at J2000.0 the Lahiri
- * Ayanamsha ≈ 23.8583° (≈ 23°51′30″).
+ * astronomical software, calibrated so that at J2000.0 the mean Lahiri
+ * Ayanamsha ≈ 23.8571° (≈ 23°51′26″), matching Swiss Ephemeris SIDM_LAHIRI
+ * (anchor 23°15′00.658″ at 1956-03-21) to ≈0.2″ over 1950–2100.
  */
 final class LahiriAyanamsha implements AyanamshaCalculatorInterface
 {
     /**
      * Lahiri Ayanamsha at J2000.0 in degrees.
-     * Source: Lahiri, "Indian Ephemeris" series; Dershowitz & Reingold Ch. 18.
+     * Calibrated against Swiss Ephemeris 2.10.03 mean Lahiri ayanamsha
+     * (2000 fixtures, 1950–2100: constant offset removed, residual ≤ 0.24″).
      */
-    private const LAHIRI_J2000 = 23.853_749_1;
+    private const LAHIRI_J2000 = 23.857_071_1;
 
     public function id(): string
     {

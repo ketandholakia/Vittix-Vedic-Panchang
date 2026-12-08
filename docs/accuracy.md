@@ -22,11 +22,11 @@ Within the supported range, the engine provides the following precision compared
 
 | Calculation | Typical Error | Max Error | Implication for Panchang |
 |-------------|---------------|-----------|--------------------------|
-| Sun Longitude | < 0.0003° (1") | 0.0008° | Negligible (~2 seconds drift in Sankranti) |
-| Moon Longitude | < 0.002° (7") | 0.005° (18") | Minor (~10 seconds drift in Tithi boundaries) |
+| Sun Longitude | ≈ 1" mean (< 0.0003°) | 5" (0.0014°) | ≈ 2–3 s drift in Sankranti; error beyond ~2050 is dominated by the ΔT model |
+| Moon Longitude | ≈ 2" mean (< 0.001°) | 11" (0.003°) to 2025; ≈ 15" to 2100 | ≈ 4–20 s drift in Tithi boundaries; beyond ~2040 dominated by the ΔT forecast (0.55" per second) |
 | Lunar Node (Rahu/Ketu) | < 0.001° | 0.002° | Negligible |
 | Planets (Mercury-Saturn) | < 0.005° | 0.02° | Negligible for house placements, slight drift in exact aspect timings |
-| Ayanamsha (Lahiri/Raman/KP) | Exact | Exact | Matches standard polynomial definitions precisely |
+| Ayanamsha (Lahiri) | ≈ 0.1" | 0.24" | Matches Swiss SIDM_LAHIRI mean ayanamsha (Raman/KP follow their own polynomials) |
 | Ascendant (Lagna) | < 0.01° | 0.02° | < 30 seconds in Lagna degree |
 | Sunrise/Sunset | < 10 seconds | 30 seconds | Includes refraction & dip correction |
 
@@ -63,17 +63,17 @@ $day->accuracy->estimatedTimeErrorSeconds;       // float
 
 ## Architecture & Accuracy Features
 
-- **Planetary positions**: Truncated VSOP87 series (Sun, Mercury-Saturn), ELP2000-82 (Moon)
+- **Planetary positions**: Truncated VSOP87 series (Mercury-Saturn), ELP2000-82 (Moon); the Sun is the VSOP87 Earth series turned through 180° (FK5 correction, nutation and aberration applied)
 - **Nutation**: IAU 1980 63-term series
 - **Obliquity**: Mean + true obliquity with nutation
 - **Sidereal time**: IAU 2000/2006 polynomials (J2000.0)
 - **Ayanamsha**: Configurable (Lahiri, Raman, Krishnamurti) with true ayanamsha = mean + Δψ
 - **Ascendant**: Meeus formulas with nutation/obliquity
-- **Lunar nodes**: Mean nodes from Ω term (standard for Vedic)
+- **Lunar nodes**: Mean nodes from the Ω term plus nutation in longitude (true equinox of date, as Swiss Ephemeris reports them)
 - **Root finding**: Bracketed secant refinement with forced-bisection safeguard, fractional-JD precision,
   0.5-second tolerance; throws `TransitionSearchException` on non-convergence (never returns an
   unrefined bound)
-- **Time scale**: TT = UT + ΔT (Espenak/Meeus polynomials)
+- **Time scale**: TT = UT + ΔT (Espenak/Meeus polynomials to 2005, observed annual values 2005–2026, then a forecast anchored on the 2026 observation; each second of ΔT error moves the Moon ≈0.55″, so dates after ~2040 carry ΔT-forecast uncertainty)
 
 ## Comparison with Other Engines
 
